@@ -2,7 +2,7 @@ Why: Add support for WebAssembly
 Source: Ported by Kleis Auke Wolthuizen (wasm-vips): https://github.com/GNOME/glib/compare/2.80.3...kleisauke:wasm-vips-2.80.3 (without "Remove GRegex pre-emptively": Wireshark needs GRegex)
 
 diff --git a/gio/gapplicationcommandline.c b/gio/gapplicationcommandline.c
-index b3a6d00b42c624d1729d3e883e63532ed5966426..ffb682d2831fe342012968c6d5115ee2b06118db 100644
+index ab123b03b6dd5afd787e60b8844fec3a0c65f653..468ebf8f72c20dd0669c573f2b307118eef92ed3 100644
 --- a/gio/gapplicationcommandline.c
 +++ b/gio/gapplicationcommandline.c
 @@ -295,7 +295,9 @@ g_application_command_line_real_printerr_literal (GApplicationCommandLine *cmdli

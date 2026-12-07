@@ -2,7 +2,7 @@ Why: Fix function pointer cast issues
 Source: Ported by Kleis Auke Wolthuizen (wasm-vips): https://github.com/GNOME/glib/compare/2.80.3...kleisauke:wasm-vips-2.80.3 (without "Remove GRegex pre-emptively": Wireshark needs GRegex)
 
 diff --git a/gio/gfileicon.c b/gio/gfileicon.c
-index d796ed43f4422d799f7ff9538af3b1857259153b..8162f229feed98664b7e732c7bca03e88cca1ce5 100644
+index 85bfc8eb0aaeb45666bdf74851f18f5e3e108a6b..e04bfa6ada4d7c4e2daf02c2af9def5014b97491 100644
 --- a/gio/gfileicon.c
 +++ b/gio/gfileicon.c
 @@ -41,8 +41,10 @@
@@ -18,7 +18,7 @@ index d796ed43f4422d799f7ff9538af3b1857259153b..8162f229feed98664b7e732c7bca03e8
  static void g_file_icon_load_async               (GLoadableIcon       *icon,
  						  int                  size,
  						  GCancellable        *cancellable,
-@@ -276,7 +278,8 @@ g_file_icon_serialize (GIcon *icon)
+@@ -279,7 +281,8 @@ g_file_icon_serialize (GIcon *icon)
  }
  
  static void
@@ -28,7 +28,7 @@ index d796ed43f4422d799f7ff9538af3b1857259153b..8162f229feed98664b7e732c7bca03e8
  {
    iface->hash = g_file_icon_hash;
    iface->equal = g_file_icon_equal;
-@@ -356,7 +359,8 @@ g_file_icon_load_finish (GLoadableIcon  *icon,
+@@ -359,7 +362,8 @@ g_file_icon_load_finish (GLoadableIcon  *icon,
  }
  
  static void

@@ -2,7 +2,7 @@ Why: Fix function pointer cast issues
 Source: Ported by Kleis Auke Wolthuizen (wasm-vips): https://github.com/GNOME/glib/compare/2.80.3...kleisauke:wasm-vips-2.80.3 (without "Remove GRegex pre-emptively": Wireshark needs GRegex)
 
 diff --git a/gio/gemblemedicon.c b/gio/gemblemedicon.c
-index 9415c0b9d46e85411fed7941f9cf8484b6f469f0..9c69169ea0012e9db09663b219df9f5a9ff1c3be 100644
+index 8357092c45331f3b5f7972812ae1b315f5843a6b..ee73950e79da1cd85e00c78675c9dfaab52220f7 100644
 --- a/gio/gemblemedicon.c
 +++ b/gio/gemblemedicon.c
 @@ -55,7 +55,8 @@ struct _GEmblemedIconPrivate {
@@ -15,7 +15,7 @@ index 9415c0b9d46e85411fed7941f9cf8484b6f469f0..9c69169ea0012e9db09663b219df9f5a
  
  G_DEFINE_TYPE_WITH_CODE (GEmblemedIcon, g_emblemed_icon, G_TYPE_OBJECT,
                           G_ADD_PRIVATE (GEmblemedIcon)
-@@ -461,7 +462,8 @@ g_emblemed_icon_serialize (GIcon *icon)
+@@ -464,7 +465,8 @@ g_emblemed_icon_serialize (GIcon *icon)
  }
  
  static void

@@ -2,7 +2,7 @@ Why: Fix function pointer cast issues
 Source: Ported by Kleis Auke Wolthuizen (wasm-vips): https://github.com/GNOME/glib/compare/2.80.3...kleisauke:wasm-vips-2.80.3 (without "Remove GRegex pre-emptively": Wireshark needs GRegex)
 
 diff --git a/gio/gdbusobjectmanagerclient.c b/gio/gdbusobjectmanagerclient.c
-index cb35d0669347d73cce4c27c726a08a67bdeea681..c12177e201e2cedeb61e6721ff8696e133a684a1 100644
+index b01bbc01968fe5033c780b295f457489a00f49ea..9edaeb3ece8db3caaeb5559da1d11c43bba969ca 100644
 --- a/gio/gdbusobjectmanagerclient.c
 +++ b/gio/gdbusobjectmanagerclient.c
 @@ -177,9 +177,12 @@ enum
@@ -21,7 +21,7 @@ index cb35d0669347d73cce4c27c726a08a67bdeea681..c12177e201e2cedeb61e6721ff8696e1
  
  G_DEFINE_TYPE_WITH_CODE (GDBusObjectManagerClient, g_dbus_object_manager_client, G_TYPE_OBJECT,
                           G_ADD_PRIVATE (GDBusObjectManagerClient)
-@@ -1500,13 +1503,15 @@ initable_init (GInitable     *initable,
+@@ -1497,13 +1500,15 @@ initable_init (GInitable     *initable,
  }
  
  static void
@@ -39,7 +39,7 @@ index cb35d0669347d73cce4c27c726a08a67bdeea681..c12177e201e2cedeb61e6721ff8696e1
  {
    /* for now, just use default: run GInitable code in thread */
  }
-@@ -1847,7 +1852,8 @@ g_dbus_object_manager_client_get_objects (GDBusObjectManager *_manager)
+@@ -1844,7 +1849,8 @@ g_dbus_object_manager_client_get_objects (GDBusObjectManager *_manager)
  
  
  static void

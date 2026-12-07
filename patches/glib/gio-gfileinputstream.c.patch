@@ -2,7 +2,7 @@ Why: Fix function pointer cast issues
 Source: Ported by Kleis Auke Wolthuizen (wasm-vips): https://github.com/GNOME/glib/compare/2.80.3...kleisauke:wasm-vips-2.80.3 (without "Remove GRegex pre-emptively": Wireshark needs GRegex)
 
 diff --git a/gio/gfileinputstream.c b/gio/gfileinputstream.c
-index f71beb5bb3c5a4b9b9a7c98d528c0d1fd2224b07..bd62a7b24477e107e4bdadbadea9cf13112e9035 100644
+index 1622c0063f562344e6773883db97fc80351a0db1..b9494fe32987a63eb0efa8b486277b0717ab9ad4 100644
 --- a/gio/gfileinputstream.c
 +++ b/gio/gfileinputstream.c
 @@ -46,7 +46,8 @@

@@ -2,7 +2,7 @@ Why: Add support for WebAssembly
 Source: Ported by Kleis Auke Wolthuizen (wasm-vips): https://github.com/GNOME/glib/compare/2.80.3...kleisauke:wasm-vips-2.80.3 (without "Remove GRegex pre-emptively": Wireshark needs GRegex)
 
 diff --git a/gio/gtestdbus.c b/gio/gtestdbus.c
-index 29727e2e132df2131d000152d0f210e3870d8740..24caf661c776bf14d394d6460cda6274ee890f17 100644
+index ee1d972623de3f93362f4c3d90fb4d893aa23583..03d85161907b7a9e8bdb5a0b96218de6b96540d6 100644
 --- a/gio/gtestdbus.c
 +++ b/gio/gtestdbus.c
 @@ -48,7 +48,7 @@
@@ -23,7 +23,7 @@ index 29727e2e132df2131d000152d0f210e3870d8740..24caf661c776bf14d394d6460cda6274
  
  #define ADD_PID_FORMAT "add pid %d\n"
  #define REMOVE_PID_FORMAT "remove pid %d\n"
-@@ -327,6 +327,20 @@ _g_test_watcher_remove_pid (GPid pid)
+@@ -351,6 +351,20 @@ _g_test_watcher_remove_pid (GPid pid)
    g_free (command);
  }
  
@@ -44,7 +44,7 @@ index 29727e2e132df2131d000152d0f210e3870d8740..24caf661c776bf14d394d6460cda6274
  #endif
  
  /* -------------------------------------------------------------------------- */
-@@ -597,7 +611,7 @@ static gboolean
+@@ -629,7 +643,7 @@ static gboolean
  make_pipe (gint     pipe_fds[2],
             GError **error)
  {

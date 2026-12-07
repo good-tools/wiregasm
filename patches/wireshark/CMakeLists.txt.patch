@@ -1,10 +1,10 @@
 Why: expose the ui/ helpers wiregasm uses (summary, io_graph_item) as a wireshark_common library and install their headers.
 
 diff --git a/CMakeLists.txt b/CMakeLists.txt
-index 4e63d95ecaaa2c0abfd891624272659b01f061bd..eb0f93a64875f9c49bb7336de65b0e1b91feca5d 100644
+index 3f1561d19e643f67bd431677692e72a19e347270..195f678d2c7967d4e568727586f92b93445e1f3d 100644
 --- a/CMakeLists.txt
 +++ b/CMakeLists.txt
-@@ -427,7 +427,6 @@ set(STRATOSHARK_RC_VERSION ${STRATOSHARK_MAJOR_VERSION},${STRATOSHARK_MINOR_VERS
+@@ -583,7 +583,6 @@ set(STRATOSHARK_RC_VERSION ${STRATOSHARK_MAJOR_VERSION},${STRATOSHARK_MINOR_VERS
  
  message(STATUS "V: ${PROJECT_VERSION}, MaV: ${PROJECT_MAJOR_VERSION}, MiV: ${PROJECT_MINOR_VERSION}, PL: ${PROJECT_PATCH_VERSION}, EV: ${PROJECT_VERSION_EXTENSION}.")
  
@@ -12,7 +12,7 @@ index 4e63d95ecaaa2c0abfd891624272659b01f061bd..eb0f93a64875f9c49bb7336de65b0e1b
  include(UseMakePluginReg)
  include(UseMakeTaps)
  include(UseExecutableResources)
-@@ -1346,6 +1345,7 @@ reset_find_package(PCRE2 PCRE2_DEBUG_LIBRARY)
+@@ -1556,6 +1555,7 @@ reset_find_package(PCRE2 PCRE2_DEBUG_LIBRARY)
  find_package(PCRE2 REQUIRED)
  reset_find_package(LibXml2)
  find_package(LibXml2 "2.9.7" REQUIRED)
@@ -20,9 +20,9 @@ index 4e63d95ecaaa2c0abfd891624272659b01f061bd..eb0f93a64875f9c49bb7336de65b0e1b
  
  if (NOT WIN32)
  	find_package(Gettext)
-@@ -2796,6 +2796,34 @@ add_library(shark_common OBJECT
- )
- add_library(cli_main OBJECT cli_main.c)
+@@ -2939,6 +2939,33 @@ set(EXTCAP_SUPPORT_SRC
+ add_library(extcap_support OBJECT ${EXTCAP_SUPPORT_SRC})
+ target_compile_options(extcap_support PRIVATE ${WERROR_COMMON_FLAGS})
  
 +set(COMMON_PUBLIC_HEADERS
 +	ui/summary.h
@@ -37,7 +37,6 @@ index 4e63d95ecaaa2c0abfd891624272659b01f061bd..eb0f93a64875f9c49bb7336de65b0e1b
 +add_library(wireshark_common
 +	ui/summary.c
 +	ui/io_graph_item.c
-+	$<TARGET_OBJECTS:shark_common>
 +)
 +
 +target_include_directories(wireshark_common

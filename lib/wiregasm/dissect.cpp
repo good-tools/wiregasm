@@ -211,6 +211,7 @@ Follow wg_session_process_follow(capture_file *cfile, const char *tok_follow, co
   }
   /* follow_reset_stream ? */
   follow_info = g_new0(follow_info_t, 1);
+  follow_info->substream_id = SUBSTREAM_UNUSED;
   /* gui_data, filter_out_filter not set, but not used by dissector */
 
   tap_error = register_tap_listener(get_follow_tap_string(follower), follow_info, tok_filter, 0, NULL, get_follow_tap_handler(follower), NULL, NULL);
@@ -268,7 +269,7 @@ void wg_session_process_frames_cb(capture_file *cfile, epan_dissect_t *edt, prot
   FrameMeta f;
   f.number = pi->num;
 
-  for (int col = 0; col < cinfo->num_cols; ++col) {
+  for (unsigned col = 0; col < cinfo->num_cols; ++col) {
     f.columns.push_back(string(get_column_text(cinfo, col)));
   }
 

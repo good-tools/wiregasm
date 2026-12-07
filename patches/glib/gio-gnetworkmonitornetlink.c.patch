@@ -2,11 +2,11 @@ Why: Fix function pointer cast issues
 Source: Ported by Kleis Auke Wolthuizen (wasm-vips): https://github.com/GNOME/glib/compare/2.80.3...kleisauke:wasm-vips-2.80.3 (without "Remove GRegex pre-emptively": Wireshark needs GRegex)
 
 diff --git a/gio/gnetworkmonitornetlink.c b/gio/gnetworkmonitornetlink.c
-index 9d4b0f9c572b5f521aeafd7defe5ebd9cead46e9..64ce26e5fc2c85525927f126c659a8060163a4f1 100644
+index 0bfef3b25b35acfe845c4d1ab5f26327d6e5cf16..72a30d2c9ec1439da45b4b722f2446a214a58950 100644
 --- a/gio/gnetworkmonitornetlink.c
 +++ b/gio/gnetworkmonitornetlink.c
-@@ -42,8 +42,10 @@
- #include <linux/rtnetlink.h>
+@@ -51,8 +51,10 @@
+ #endif
  
  static GInitableIface *initable_parent_iface;
 -static void g_network_monitor_netlink_iface_init (GNetworkMonitorInterface *iface);
@@ -18,7 +18,7 @@ index 9d4b0f9c572b5f521aeafd7defe5ebd9cead46e9..64ce26e5fc2c85525927f126c659a806
  
  struct _GNetworkMonitorNetlinkPrivate
  {
-@@ -502,12 +504,14 @@ g_network_monitor_netlink_class_init (GNetworkMonitorNetlinkClass *nl_class)
+@@ -534,12 +536,14 @@ g_network_monitor_netlink_class_init (GNetworkMonitorNetlinkClass *nl_class)
  }
  
  static void

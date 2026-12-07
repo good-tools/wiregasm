@@ -2,7 +2,7 @@ Why: Fix function pointer cast issues
 Source: Ported by Kleis Auke Wolthuizen (wasm-vips): https://github.com/GNOME/glib/compare/2.80.3...kleisauke:wasm-vips-2.80.3 (without "Remove GRegex pre-emptively": Wireshark needs GRegex)
 
 diff --git a/gio/gcharsetconverter.c b/gio/gcharsetconverter.c
-index c9437e1bd4726f6099b8f4000adc6780b4e585ba..d38045e40c29d4271564c83edf4cae7094626acd 100644
+index 1c03cee31243326da8214d347998aba906a05ac9..c8944f3a37630b7b963e73be4d79ae7f8b153979 100644
 --- a/gio/gcharsetconverter.c
 +++ b/gio/gcharsetconverter.c
 @@ -45,8 +45,10 @@ enum {
@@ -18,7 +18,7 @@ index c9437e1bd4726f6099b8f4000adc6780b4e585ba..d38045e40c29d4271564c83edf4cae70
  
  struct _GCharsetConverter
  {
-@@ -433,7 +435,8 @@ g_charset_converter_get_num_fallbacks (GCharsetConverter *converter)
+@@ -436,7 +438,8 @@ g_charset_converter_get_num_fallbacks (GCharsetConverter *converter)
  }
  
  static void
@@ -28,7 +28,7 @@ index c9437e1bd4726f6099b8f4000adc6780b4e585ba..d38045e40c29d4271564c83edf4cae70
  {
    iface->convert = g_charset_converter_convert;
    iface->reset = g_charset_converter_reset;
-@@ -478,7 +481,8 @@ g_charset_converter_initable_init (GInitable     *initable,
+@@ -481,7 +484,8 @@ g_charset_converter_initable_init (GInitable     *initable,
  }
  
  static void

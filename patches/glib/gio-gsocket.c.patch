@@ -3,7 +3,7 @@ Why: Fix function pointer cast issues
 Source: Ported by Kleis Auke Wolthuizen (wasm-vips): https://github.com/GNOME/glib/compare/2.80.3...kleisauke:wasm-vips-2.80.3 (without "Remove GRegex pre-emptively": Wireshark needs GRegex)
 
 diff --git a/gio/gsocket.c b/gio/gsocket.c
-index c2ddadeaf00956224aceb49e75e56c261daf79bd..84d60ae6c00c60b8cdd27f10eb6b4cc479124fc1 100644
+index 0a2a523e227d5c9374c4fba0d753aba128e14faf..182bb73349d7d927da205ff8bc90500a463c4a65 100644
 --- a/gio/gsocket.c
 +++ b/gio/gsocket.c
 @@ -31,7 +31,7 @@
@@ -87,7 +87,7 @@ index c2ddadeaf00956224aceb49e75e56c261daf79bd..84d60ae6c00c60b8cdd27f10eb6b4cc4
  {
    iface->receive_messages = g_socket_datagram_based_receive_messages;
    iface->send_messages = g_socket_datagram_based_send_messages;
-@@ -4242,7 +4246,9 @@ socket_source_dispatch (GSource     *source,
+@@ -4283,7 +4287,9 @@ socket_source_dispatch (GSource     *source,
      events = G_IO_NVAL;
    else
      events = update_condition (socket_source->socket);
@@ -98,7 +98,7 @@ index c2ddadeaf00956224aceb49e75e56c261daf79bd..84d60ae6c00c60b8cdd27f10eb6b4cc4
    if (g_socket_is_closed (socket_source->socket))
      {
        if (socket_source->fd_tag)
-@@ -4380,7 +4386,7 @@ socket_source_new (GSocket      *socket,
+@@ -4421,7 +4427,7 @@ socket_source_new (GSocket      *socket,
    socket_source->pollfd.events = condition;
    socket_source->pollfd.revents = 0;
    g_source_add_poll (source, &socket_source->pollfd);

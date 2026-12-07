@@ -2,7 +2,7 @@ Why: Fix function pointer cast issues
 Source: Ported by Kleis Auke Wolthuizen (wasm-vips): https://github.com/GNOME/glib/compare/2.80.3...kleisauke:wasm-vips-2.80.3 (without "Remove GRegex pre-emptively": Wireshark needs GRegex)
 
 diff --git a/gio/gapplication.c b/gio/gapplication.c
-index b7d2870e995c7a9e99b0d2c0a3d47d488d01cadc..1128d211352a266b60c3325d913d1cc87a470cf4 100644
+index ce695597f7fca817a5de7c25d4021586a43a630e..b8fa4b57883b6e75f7cffa5103227d30b7992d74 100644
 --- a/gio/gapplication.c
 +++ b/gio/gapplication.c
 @@ -290,8 +290,10 @@ enum
@@ -38,7 +38,7 @@ index b7d2870e995c7a9e99b0d2c0a3d47d488d01cadc..1128d211352a266b60c3325d913d1cc8
  {
    iface->activate_action_full = g_application_exported_actions_activate_action_full;
    iface->change_action_state_full = g_application_exported_actions_change_action_state_full;
-@@ -2872,7 +2876,8 @@ g_application_remove_action (GActionMap  *action_map,
+@@ -2902,7 +2906,8 @@ g_application_remove_action (GActionMap  *action_map,
  }
  
  static void
@@ -48,7 +48,7 @@ index b7d2870e995c7a9e99b0d2c0a3d47d488d01cadc..1128d211352a266b60c3325d913d1cc8
  {
    iface->list_actions = g_application_list_actions;
    iface->query_action = g_application_query_action;
-@@ -2881,7 +2886,8 @@ g_application_action_group_iface_init (GActionGroupInterface *iface)
+@@ -2911,7 +2916,8 @@ g_application_action_group_iface_init (GActionGroupInterface *iface)
  }
  
  static void

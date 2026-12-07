@@ -2,7 +2,7 @@ Why: Fix function pointer cast issues
 Source: Ported by Kleis Auke Wolthuizen (wasm-vips): https://github.com/GNOME/glib/compare/2.80.3...kleisauke:wasm-vips-2.80.3 (without "Remove GRegex pre-emptively": Wireshark needs GRegex)
 
 diff --git a/gio/gnetworkaddress.c b/gio/gnetworkaddress.c
-index adff705189dae4f709dd0b0d1c03152f0aaa806d..00435f0d2aa18fcc060adc09b88211b2b4539fd2 100644
+index 1b82a4d36f5902d8ccec290cf97604710668e29e..3ed006768af8c1b8082509fa4f9fdd7e9309177f 100644
 --- a/gio/gnetworkaddress.c
 +++ b/gio/gnetworkaddress.c
 @@ -85,7 +85,8 @@ static void g_network_address_get_property (GObject      *object,

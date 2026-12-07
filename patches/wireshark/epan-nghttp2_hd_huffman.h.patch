@@ -1,0 +1,17 @@
+Why: wiregasm links nghttp2 statically, and its huff_sym_table/huff_decode_table share names with this copy; the linker then gives nghttp2 these tables, whose layout no longer matches nghttp2 1.71's, breaking HPACK Huffman decoding.
+
+diff --git a/epan/nghttp2_hd_huffman.h b/epan/nghttp2_hd_huffman.h
+index b76d5ff24d1b37a1c70c99b8507e8fcb8dcd5dc7..94612d21a5eb1c315105776fe055a6912d317972 100644
+--- a/epan/nghttp2_hd_huffman.h
++++ b/epan/nghttp2_hd_huffman.h
+@@ -9,6 +9,10 @@
+ #include <stdlib.h>
+ #include <stdint.h>
+ 
++/* Keep this copy's tables out of nghttp2's namespace (they have the same names). */
++#define huff_sym_table ws_huff_sym_table
++#define huff_decode_table ws_huff_decode_table
++
+ /**
+  * @brief Flag bits OR-ed into a Huffman FSA state to signal decode events.
+  */

@@ -2,7 +2,7 @@ Why: Fix function pointer cast issues
 Source: Ported by Kleis Auke Wolthuizen (wasm-vips): https://github.com/GNOME/glib/compare/2.80.3...kleisauke:wasm-vips-2.80.3 (without "Remove GRegex pre-emptively": Wireshark needs GRegex)
 
 diff --git a/gio/gpowerprofilemonitordbus.c b/gio/gpowerprofilemonitordbus.c
-index ac6f8a88c7a82a1199bb0afe3d96432ca0a2f78e..ffd66d5ed9fee828da0ff3f862ddba7dc3dcf6ec 100644
+index 7357d9e572e746bf1931a73cfe1f2913efd0ee53..09360c31a2c463905a3583b34985ae52d3354a47 100644
 --- a/gio/gpowerprofilemonitordbus.c
 +++ b/gio/gpowerprofilemonitordbus.c
 @@ -34,8 +34,10 @@

@@ -2,27 +2,15 @@ Why: Add support for WebAssembly
 Source: Ported by Kleis Auke Wolthuizen (wasm-vips): https://github.com/GNOME/glib/compare/2.80.3...kleisauke:wasm-vips-2.80.3 (without "Remove GRegex pre-emptively": Wireshark needs GRegex)
 
 diff --git a/glib/gbacktrace.c b/glib/gbacktrace.c
-index 0f81502e5083e6284c4394036e79111e22807864..226871af4af893c8c7992b9bb702c89f084d7ecf 100644
+index f3097463df68bdddda8dd488908073fe19023929..35c1bf818d78ae3a9d66e54cf7b7ba73c9565ebd 100644
 --- a/glib/gbacktrace.c
 +++ b/glib/gbacktrace.c
-@@ -260,7 +260,7 @@ g_on_error_query (const gchar *prg_name)
+@@ -250,7 +250,7 @@ g_on_error_query (const gchar *prg_name)
  void
  g_on_error_stack_trace (const gchar *prg_name)
  {
--#if defined(G_OS_UNIX)
-+#if defined(G_OS_UNIX) && !defined(G_PLATFORM_WASM)
+-#ifdef HAVE_STACK_TRACE
++#if defined(HAVE_STACK_TRACE) && !defined(G_PLATFORM_WASM)
    pid_t pid;
    gchar buf[16];
-   const gchar *args[5] = { DEBUGGER, NULL, NULL, NULL, NULL };
-@@ -302,9 +302,11 @@ g_on_error_stack_trace (const gchar *prg_name)
-         break;
-     }
- #else
-+#ifdef G_OS_WIN32
-   if (IsDebuggerPresent ())
-     G_BREAKPOINT ();
-   else
-+#endif
-     g_abort ();
- #endif
- }
+   gchar buf2[64];

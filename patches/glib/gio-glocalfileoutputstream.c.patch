@@ -3,7 +3,7 @@ Why: Fix function pointer cast issues
 Source: Ported by Kleis Auke Wolthuizen (wasm-vips): https://github.com/GNOME/glib/compare/2.80.3...kleisauke:wasm-vips-2.80.3 (without "Remove GRegex pre-emptively": Wireshark needs GRegex)
 
 diff --git a/gio/glocalfileoutputstream.c b/gio/glocalfileoutputstream.c
-index 6875811d0d78e1d653e27bd545aa38de23a50268..7e0440461aa04720f7a32125ed1f70f55c0bf0eb 100644
+index fda643b50dd3eca5fcfad5ab7ad42d3f066d27f2..d39a1dfaaa1a99707ffd3edbb7427b77cb8ccdc6 100644
 --- a/gio/glocalfileoutputstream.c
 +++ b/gio/glocalfileoutputstream.c
 @@ -44,9 +44,11 @@
@@ -85,7 +85,7 @@ index 6875811d0d78e1d653e27bd545aa38de23a50268..7e0440461aa04720f7a32125ed1f70f5
  /* Macro to check if struct iovec and GOutputVector have the same ABI */
  #define G_OUTPUT_VECTOR_IS_IOVEC (sizeof (struct iovec) == sizeof (GOutputVector) && \
        G_SIZEOF_MEMBER (struct iovec, iov_base) == G_SIZEOF_MEMBER (GOutputVector, buffer) && \
-@@ -1333,7 +1337,7 @@ _g_local_file_output_stream_get_fd (GLocalFileOutputStream *stream)
+@@ -1338,7 +1342,7 @@ _g_local_file_output_stream_get_fd (GLocalFileOutputStream *stream)
    return stream->priv->fd;
  }
  

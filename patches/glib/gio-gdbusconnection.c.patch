@@ -2,10 +2,10 @@ Why: Fix function pointer cast issues
 Source: Ported by Kleis Auke Wolthuizen (wasm-vips): https://github.com/GNOME/glib/compare/2.80.3...kleisauke:wasm-vips-2.80.3 (without "Remove GRegex pre-emptively": Wireshark needs GRegex)
 
 diff --git a/gio/gdbusconnection.c b/gio/gdbusconnection.c
-index 4c1d2e24a06a3b8c2824aca16a13a3cd776f6a5c..5d93427813beeca636b301294e4a5c2edfe02c2d 100644
+index 51b985472eee1c1051be82177473509583b3f981..c90cfd94751728293e7dd1f1bad65cec1a6aa494 100644
 --- a/gio/gdbusconnection.c
 +++ b/gio/gdbusconnection.c
-@@ -653,8 +653,10 @@ static void schedule_method_call (GDBusConnection            *connection,
+@@ -654,8 +654,10 @@ static void schedule_method_call (GDBusConnection            *connection,
  
  static guint signals[LAST_SIGNAL] = { 0 };
  
@@ -18,7 +18,7 @@ index 4c1d2e24a06a3b8c2824aca16a13a3cd776f6a5c..5d93427813beeca636b301294e4a5c2e
  
  G_DEFINE_TYPE_WITH_CODE (GDBusConnection, g_dbus_connection, G_TYPE_OBJECT,
                           G_IMPLEMENT_INTERFACE (G_TYPE_INITABLE, initable_iface_init)
-@@ -3024,7 +3026,8 @@ initable_init (GInitable     *initable,
+@@ -3042,7 +3044,8 @@ initable_init (GInitable     *initable,
  }
  
  static void
@@ -28,7 +28,7 @@ index 4c1d2e24a06a3b8c2824aca16a13a3cd776f6a5c..5d93427813beeca636b301294e4a5c2e
  {
    initable_iface->init = initable_init;
  }
-@@ -3032,7 +3035,8 @@ initable_iface_init (GInitableIface *initable_iface)
+@@ -3050,7 +3053,8 @@ initable_iface_init (GInitableIface *initable_iface)
  /* ---------------------------------------------------------------------------------------------------- */
  
  static void

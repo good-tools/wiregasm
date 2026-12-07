@@ -2,7 +2,7 @@ Why: Fix function pointer cast issues
 Source: Ported by Kleis Auke Wolthuizen (wasm-vips): https://github.com/GNOME/glib/compare/2.80.3...kleisauke:wasm-vips-2.80.3 (without "Remove GRegex pre-emptively": Wireshark needs GRegex)
 
 diff --git a/gio/gzlibdecompressor.c b/gio/gzlibdecompressor.c
-index dbe126d3c67bb80418fe1ba5db755d81ca89c09d..0b114ec6ebc891b5eab583d9fc94a3cad033a6b5 100644
+index 8e8893f93e6f4b7813376acd4b4ad8342e72b8a6..cd5c4e6caee3c1567fd16d40ec702c1fda004c4a 100644
 --- a/gio/gzlibdecompressor.c
 +++ b/gio/gzlibdecompressor.c
 @@ -48,7 +48,8 @@ enum {
@@ -15,7 +15,7 @@ index dbe126d3c67bb80418fe1ba5db755d81ca89c09d..0b114ec6ebc891b5eab583d9fc94a3ca
  
  typedef struct {
    gz_header gzheader;
-@@ -407,7 +408,8 @@ g_zlib_decompressor_convert (GConverter *converter,
+@@ -403,7 +404,8 @@ g_zlib_decompressor_convert (GConverter *converter,
  }
  
  static void
