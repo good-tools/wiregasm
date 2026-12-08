@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.1.0](https://github.com/good-tools/wiregasm/compare/v2.0.1...v2.1.0) (2026-12-08)
+
+
+### Features
+
+* **deps:** bump Wireshark to 5.0.0 ([#67](https://github.com/good-tools/wiregasm/issues/67)) ([f976607](https://github.com/good-tools/wiregasm/commit/f9766073393d205227a8f0483911a05b49bc42b3))
+
 ## [2.0.1](https://github.com/good-tools/wiregasm/compare/v2.0.0...v2.0.1) (2026-11-26)
 
 
