@@ -2,7 +2,7 @@ Why: Add support for WebAssembly
 Source: Ported by Kleis Auke Wolthuizen (wasm-vips): https://github.com/GNOME/glib/compare/2.80.3...kleisauke:wasm-vips-2.80.3 (without "Remove GRegex pre-emptively": Wireshark needs GRegex)
 
 diff --git a/gio/glocalfileinfo.c b/gio/glocalfileinfo.c
-index 2df7c91e5229157a5b3f5ae9995931929ae09ac4..7aa6418fef1268adbd88e33ec61abf17e20da5e6 100644
+index d2efb169eb9cc026269e2f2d9e59d2e5a1dea6cd..69ff59a0df02ce57700fabe5a22dcbeb0f8551ac 100644
 --- a/gio/glocalfileinfo.c
 +++ b/gio/glocalfileinfo.c
 @@ -62,8 +62,10 @@
@@ -17,7 +17,7 @@ index 2df7c91e5229157a5b3f5ae9995931929ae09ac4..7aa6418fef1268adbd88e33ec61abf17
  
  #include "glib-private.h"
  
-@@ -1342,7 +1344,7 @@ get_content_type (const char          *basename,
+@@ -1336,7 +1338,7 @@ get_content_type (const char          *basename,
  
        content_type = g_content_type_guess (basename, NULL, 0, &result_uncertain);
        
@@ -26,7 +26,7 @@ index 2df7c91e5229157a5b3f5ae9995931929ae09ac4..7aa6418fef1268adbd88e33ec61abf17
        if (!fast && result_uncertain && path != NULL)
  	{
            /* Sniff the first 16KiB of the file (sometimes less, if xdgmime
-@@ -2000,6 +2002,7 @@ _g_local_file_info_get (const char             *basename,
+@@ -1994,6 +1996,7 @@ _g_local_file_info_get (const char             *basename,
    if (stat_ok)
      set_info_from_stat (info, &statbuf, attribute_matcher);
  
@@ -34,9 +34,9 @@ index 2df7c91e5229157a5b3f5ae9995931929ae09ac4..7aa6418fef1268adbd88e33ec61abf17
  #ifndef G_OS_WIN32
    if (_g_file_attribute_matcher_matches_id (attribute_matcher,
  					    G_FILE_ATTRIBUTE_ID_STANDARD_IS_HIDDEN))
-@@ -2035,6 +2038,7 @@ _g_local_file_info_get (const char             *basename,
- 
-   _g_file_info_set_attribute_boolean_by_id (info, G_FILE_ATTRIBUTE_ID_STANDARD_IS_BACKUP, FALSE);
+@@ -2030,6 +2033,7 @@ _g_local_file_info_get (const char             *basename,
+         _g_file_info_set_attribute_uint32_by_id (info, G_FILE_ATTRIBUTE_ID_DOS_REPARSE_POINT_TAG, statbuf.reparse_tag);
+     }
  #endif
 +#endif /* !G_PLATFORM_WASM */
  

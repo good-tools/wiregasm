@@ -2,10 +2,10 @@ Why: Fix function pointer cast issues
 Source: Ported by Kleis Auke Wolthuizen (wasm-vips): https://github.com/GNOME/glib/compare/2.80.3...kleisauke:wasm-vips-2.80.3 (without "Remove GRegex pre-emptively": Wireshark needs GRegex)
 
 diff --git a/gio/gdbusserver.c b/gio/gdbusserver.c
-index 4e23e52e4be93cd18ba305afe0424655672259b2..891a3c8be65e8eda825392308e6378d992ca86ee 100644
+index 23b75a95978a9025cc1d0846d4e34a8b20862bda..7d9c20b289d1090e76ea563b6043f0a567e7ac06 100644
 --- a/gio/gdbusserver.c
 +++ b/gio/gdbusserver.c
-@@ -158,7 +158,8 @@ enum
+@@ -164,7 +164,8 @@ enum
  
  static guint _signals[LAST_SIGNAL] = {0};
  
@@ -15,7 +15,7 @@ index 4e23e52e4be93cd18ba305afe0424655672259b2..891a3c8be65e8eda825392308e6378d9
  
  G_DEFINE_TYPE_WITH_CODE (GDBusServer, g_dbus_server, G_TYPE_OBJECT,
                           G_IMPLEMENT_INTERFACE (G_TYPE_INITABLE, initable_iface_init))
-@@ -1163,7 +1164,8 @@ initable_init (GInitable     *initable,
+@@ -1174,7 +1175,8 @@ initable_init (GInitable     *initable,
  
  
  static void

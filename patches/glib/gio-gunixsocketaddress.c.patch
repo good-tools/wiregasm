@@ -2,7 +2,7 @@ Why: Fix function pointer cast issues
 Source: Ported by Kleis Auke Wolthuizen (wasm-vips): https://github.com/GNOME/glib/compare/2.80.3...kleisauke:wasm-vips-2.80.3 (without "Remove GRegex pre-emptively": Wireshark needs GRegex)
 
 diff --git a/gio/gunixsocketaddress.c b/gio/gunixsocketaddress.c
-index 3d1a26e1e08733ffe35ddb57273e4f94163f8459..c2c3d85616cf161246db511907d9bec796b65f41 100644
+index 0ba499aac4fc50e701e57f3aa0ea51560201b9e4..b5a0abf1e988e88771cf5e7e5591ac286eb69bef 100644
 --- a/gio/gunixsocketaddress.c
 +++ b/gio/gunixsocketaddress.c
 @@ -80,7 +80,8 @@ struct _GUnixSocketAddressPrivate

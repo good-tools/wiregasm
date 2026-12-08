@@ -2,10 +2,10 @@ Why: Add support for WebAssembly
 Source: Ported by Kleis Auke Wolthuizen (wasm-vips): https://github.com/GNOME/glib/compare/2.80.3...kleisauke:wasm-vips-2.80.3 (without "Remove GRegex pre-emptively": Wireshark needs GRegex)
 
 diff --git a/glib/gtimezone.c b/glib/gtimezone.c
-index 0c3cae3f7aff9c86f5dd8a162c8c8eae0ef12c2a..a90c8657818d0e191310f2c9989f43dbe4a43090 100644
+index 6e8605db32bf0bdd804622031c3c82c15f651463..adb6862969f695aa1964d059759ddea0618d345d 100644
 --- a/glib/gtimezone.c
 +++ b/glib/gtimezone.c
-@@ -204,7 +204,7 @@ static GTimeZone *tz_local = NULL;
+@@ -202,7 +202,7 @@ static GTimeZone *tz_local = NULL;
                             there's no point in getting carried
                             away. */
  
@@ -14,16 +14,16 @@ index 0c3cae3f7aff9c86f5dd8a162c8c8eae0ef12c2a..a90c8657818d0e191310f2c9989f43db
  static GTimeZone *parse_footertz (const gchar *, size_t);
  #endif
  
-@@ -504,7 +504,7 @@ zone_identifier_illumos (void)
+@@ -503,7 +503,7 @@ zone_identifier_illumos (void)
  }
  #endif /* defined(__sun) && defined(__SRVR) */
  
 -#ifdef G_OS_UNIX
 +#if defined(G_OS_UNIX) && !defined(G_PLATFORM_WASM)
+ #define MAX_SYMLINKS 20
+ 
  /*
-  * returns the path to the top of the Olson zoneinfo timezone hierarchy.
-  */
-@@ -1696,7 +1696,7 @@ rules_from_identifier (const gchar   *identifier,
+@@ -1697,7 +1697,7 @@ rules_from_identifier (const gchar   *identifier,
    return create_ruleset_from_rule (rules, &tzr);
  }
  
@@ -32,7 +32,7 @@ index 0c3cae3f7aff9c86f5dd8a162c8c8eae0ef12c2a..a90c8657818d0e191310f2c9989f43db
  static GTimeZone *
  parse_footertz (const gchar *footer, size_t footerlen)
  {
-@@ -1855,7 +1855,9 @@ g_time_zone_new_identifier (const gchar *identifier)
+@@ -1856,7 +1856,9 @@ g_time_zone_new_identifier (const gchar *identifier)
    else
      {
        G_LOCK (tz_default);
@@ -43,7 +43,7 @@ index 0c3cae3f7aff9c86f5dd8a162c8c8eae0ef12c2a..a90c8657818d0e191310f2c9989f43db
        resolved_identifier = zone_identifier_unix ();
  #elif defined (G_OS_WIN32)
        resolved_identifier = windows_default_tzname ();
-@@ -1895,7 +1897,7 @@ g_time_zone_new_identifier (const gchar *identifier)
+@@ -1896,7 +1898,7 @@ g_time_zone_new_identifier (const gchar *identifier)
  
    if (tz->t_info == NULL)
      {

@@ -2,7 +2,7 @@ Why: Fix function pointer cast issues
 Source: Ported by Kleis Auke Wolthuizen (wasm-vips): https://github.com/GNOME/glib/compare/2.80.3...kleisauke:wasm-vips-2.80.3 (without "Remove GRegex pre-emptively": Wireshark needs GRegex)
 
 diff --git a/gobject/gtypemodule.c b/gobject/gtypemodule.c
-index b7f61c674702e8d11a7bdb91cd8724e881331865..3b95ddfc32daa7ffe0081942723cedaa0d66bba1 100644
+index 576ecdcba42f16807d5be1e857a3f960889296f3..f06f521bcd53e90ac7ef92eac90be268a3b2531e 100644
 --- a/gobject/gtypemodule.c
 +++ b/gobject/gtypemodule.c
 @@ -134,7 +134,8 @@ g_type_module_class_init (GTypeModuleClass *class)

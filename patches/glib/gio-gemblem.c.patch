@@ -2,10 +2,10 @@ Why: Fix function pointer cast issues
 Source: Ported by Kleis Auke Wolthuizen (wasm-vips): https://github.com/GNOME/glib/compare/2.80.3...kleisauke:wasm-vips-2.80.3 (without "Remove GRegex pre-emptively": Wireshark needs GRegex)
 
 diff --git a/gio/gemblem.c b/gio/gemblem.c
-index dc032672e07bf1a4056362b388662d14795c89fe..e328e1c4d015259e6d642885ded07eb2a4e81cb7 100644
+index d65c534b7e247df4b508a05d23a29c2010df01ca..c82f1182ff71398a9a3dcaa7c0aac03b1561fd79 100644
 --- a/gio/gemblem.c
 +++ b/gio/gemblem.c
-@@ -41,7 +41,8 @@
+@@ -42,7 +42,8 @@
   * supported. More may be added in the future.
   */
  
@@ -15,7 +15,7 @@ index dc032672e07bf1a4056362b388662d14795c89fe..e328e1c4d015259e6d642885ded07eb2
  
  struct _GEmblem
  {
-@@ -378,7 +379,8 @@ g_emblem_serialize (GIcon *icon)
+@@ -399,7 +400,8 @@ g_emblem_serialize (GIcon *icon)
  }
  
  static void

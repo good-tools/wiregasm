@@ -3,7 +3,7 @@ Why: Fix function pointer cast issues
 Source: Ported by Kleis Auke Wolthuizen (wasm-vips): https://github.com/GNOME/glib/compare/2.80.3...kleisauke:wasm-vips-2.80.3 (without "Remove GRegex pre-emptively": Wireshark needs GRegex)
 
 diff --git a/gio/gresourcefile.c b/gio/gresourcefile.c
-index 1621839cf73a67e9486213ef06782464eb554dee..6efe0550016782312f21db23da61a7de922ed40b 100644
+index 72dee7f4ab6b1ff3c97d4585484541935dbd9050..6ac042204f663fce6c1535a46fa06244097b2c43 100644
 --- a/gio/gresourcefile.c
 +++ b/gio/gresourcefile.c
 @@ -68,7 +68,8 @@ struct _GResourceFileEnumeratorClass
@@ -16,7 +16,7 @@ index 1621839cf73a67e9486213ef06782464eb554dee..6efe0550016782312f21db23da61a7de
  
  static GFileAttributeInfoList *resource_writable_attributes = NULL;
  static GFileAttributeInfoList *resource_writable_namespaces = NULL;
-@@ -516,6 +517,7 @@ g_resource_file_query_info (GFile                *file,
+@@ -509,6 +510,7 @@ g_resource_file_query_info (GFile                *file,
        g_file_info_set_file_type (info, G_FILE_TYPE_REGULAR);
        g_file_info_set_size (info, size);
  
@@ -24,7 +24,7 @@ index 1621839cf73a67e9486213ef06782464eb554dee..6efe0550016782312f21db23da61a7de
        if ((_g_file_attribute_matcher_matches_id (matcher, G_FILE_ATTRIBUTE_ID_STANDARD_CONTENT_TYPE) ||
             ((~resource_flags & G_RESOURCE_FLAGS_COMPRESSED) && 
              _g_file_attribute_matcher_matches_id (matcher, G_FILE_ATTRIBUTE_ID_STANDARD_FAST_CONTENT_TYPE))) &&
-@@ -530,6 +532,7 @@ g_resource_file_query_info (GFile                *file,
+@@ -523,6 +525,7 @@ g_resource_file_query_info (GFile                *file,
            g_bytes_unref (bytes);
          }
        else
@@ -32,7 +32,7 @@ index 1621839cf73a67e9486213ef06782464eb554dee..6efe0550016782312f21db23da61a7de
          content_type = NULL;
  
        if (content_type)
-@@ -665,7 +668,8 @@ g_resource_file_set_display_name (GFile         *file,
+@@ -667,7 +670,8 @@ g_resource_file_query_exists (GFile        *file,
  }
  
  static void

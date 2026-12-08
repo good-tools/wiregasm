@@ -2,10 +2,10 @@ Why: Fix function pointer cast issues
 Source: Ported by Kleis Auke Wolthuizen (wasm-vips): https://github.com/GNOME/glib/compare/2.80.3...kleisauke:wasm-vips-2.80.3 (without "Remove GRegex pre-emptively": Wireshark needs GRegex)
 
 diff --git a/gio/gdbusproxy.c b/gio/gdbusproxy.c
-index 5d9a637c355613d072560802b5dbf5ee57efb723..a4b3b84ba7d92df1334231976ab9f7349dcf7cca 100644
+index 4d806cc67e06f68368005a2ae9f04f6ac85c7151..f8f16672881a7549fc2e6196fd73d0b135e5b561 100644
 --- a/gio/gdbusproxy.c
 +++ b/gio/gdbusproxy.c
-@@ -179,9 +179,12 @@ enum
+@@ -181,9 +181,12 @@ enum
  
  static guint signals[LAST_SIGNAL] = {0};
  
@@ -21,7 +21,7 @@ index 5d9a637c355613d072560802b5dbf5ee57efb723..a4b3b84ba7d92df1334231976ab9f734
  
  G_DEFINE_TYPE_WITH_CODE (GDBusProxy, g_dbus_proxy, G_TYPE_OBJECT,
                           G_ADD_PRIVATE (GDBusProxy)
-@@ -1826,7 +1829,8 @@ async_initable_init_finish (GAsyncInitable  *initable,
+@@ -1828,7 +1831,8 @@ async_initable_init_finish (GAsyncInitable  *initable,
  }
  
  static void
@@ -31,7 +31,7 @@ index 5d9a637c355613d072560802b5dbf5ee57efb723..a4b3b84ba7d92df1334231976ab9f734
  {
    async_initable_iface->init_async = async_initable_init_async;
    async_initable_iface->init_finish = async_initable_init_finish;
-@@ -1913,7 +1917,8 @@ initable_init (GInitable     *initable,
+@@ -1915,7 +1919,8 @@ initable_init (GInitable     *initable,
  }
  
  static void
@@ -41,7 +41,7 @@ index 5d9a637c355613d072560802b5dbf5ee57efb723..a4b3b84ba7d92df1334231976ab9f734
  {
    initable_iface->init = initable_init;
  }
-@@ -3168,7 +3173,8 @@ _g_dbus_proxy_set_object (GDBusInterface *interface,
+@@ -3170,7 +3175,8 @@ _g_dbus_proxy_set_object (GDBusInterface *interface,
  }
  
  static void

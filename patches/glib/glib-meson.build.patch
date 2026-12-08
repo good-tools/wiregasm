@@ -3,24 +3,21 @@ Why: Add support for WebAssembly
 Source: Ported by Kleis Auke Wolthuizen (wasm-vips): https://github.com/GNOME/glib/compare/2.80.3...kleisauke:wasm-vips-2.80.3 (without "Remove GRegex pre-emptively": Wireshark needs GRegex)
 
 diff --git a/glib/meson.build b/glib/meson.build
-index d2efebadce8bf49100f26db9269531fe0d8d262b..96f4b9bf7935859bb4e6e979277b85f310e17442 100644
+index 0fb6e2696ebaaf4c0913c87be90fb76d507913a5..0f0121c6d3756cc05c8eef0cce46d99b6cf84691 100644
 --- a/glib/meson.build
 +++ b/glib/meson.build
-@@ -370,9 +370,10 @@ if host_system == 'windows'
+@@ -379,6 +379,8 @@ if host_system == 'windows'
    if cc.get_id() == 'msvc' or cc.get_id() == 'clang-cl'
      glib_sources += files('dirent/wdirent.c')
    endif
 +elif host_system == 'emscripten'
-+  glib_sources += files('gspawn-wasm.c')
++  glib_sources += files('gspawn-unsupported.c')
  else
-   glib_sources += files('glib-unix.c', 'gspawn.c', 'giounix.c')
--  platform_deps = []
- endif
- 
- if host_system == 'linux'
-@@ -487,7 +488,7 @@ if host_system == 'windows'
+   glib_sources += files('glib-unix.c', 'giounix.c')
+   if process_spawn_allowed
+@@ -530,7 +532,7 @@ if host_system == 'windows'
        include_directories : configinc,
-       dependencies : [libglib_dep])
+       dependencies : [libglib_dep, app_profile_dep])
    endif
 -else
 +elif host_system != 'emscripten'

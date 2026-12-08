@@ -2,7 +2,7 @@ Why: Fix function pointer cast issues
 Source: Ported by Kleis Auke Wolthuizen (wasm-vips): https://github.com/GNOME/glib/compare/2.80.3...kleisauke:wasm-vips-2.80.3 (without "Remove GRegex pre-emptively": Wireshark needs GRegex)
 
 diff --git a/gobject/gparamspecs.c b/gobject/gparamspecs.c
-index 12a81245ac285475eda6cf4ad8acbd2e60efa968..66c97bde50059178192701dae210a92156513af5 100644
+index a6561599def8e7c9946ec5fb2a67c1a2aac9aa83..1842bf47757bd71f965a7ca63d934579752bfd88 100644
 --- a/gobject/gparamspecs.c
 +++ b/gobject/gparamspecs.c
 @@ -43,7 +43,8 @@
@@ -55,7 +55,7 @@ index 12a81245ac285475eda6cf4ad8acbd2e60efa968..66c97bde50059178192701dae210a921
  {
    GParamSpecLong *lspec = G_PARAM_SPEC_LONG (pspec);
    
-@@ -303,7 +308,8 @@ param_long_values_cmp (GParamSpec   *pspec,
+@@ -298,7 +303,8 @@ param_long_values_cmp (GParamSpec   *pspec,
  }
  
  static void
@@ -65,7 +65,7 @@ index 12a81245ac285475eda6cf4ad8acbd2e60efa968..66c97bde50059178192701dae210a921
  {
    GParamSpecULong *uspec = G_PARAM_SPEC_ULONG (pspec);
    
-@@ -357,7 +363,8 @@ param_ulong_values_cmp (GParamSpec   *pspec,
+@@ -348,7 +354,8 @@ param_ulong_values_cmp (GParamSpec   *pspec,
  }
  
  static void
@@ -75,7 +75,7 @@ index 12a81245ac285475eda6cf4ad8acbd2e60efa968..66c97bde50059178192701dae210a921
  {
    GParamSpecInt64 *lspec = G_PARAM_SPEC_INT64 (pspec);
    
-@@ -407,7 +414,8 @@ param_int64_values_cmp (GParamSpec   *pspec,
+@@ -398,7 +405,8 @@ param_int64_values_cmp (GParamSpec   *pspec,
  }
  
  static void
@@ -85,7 +85,7 @@ index 12a81245ac285475eda6cf4ad8acbd2e60efa968..66c97bde50059178192701dae210a921
  {
    GParamSpecUInt64 *uspec = G_PARAM_SPEC_UINT64 (pspec);
    
-@@ -457,7 +465,8 @@ param_uint64_values_cmp (GParamSpec   *pspec,
+@@ -448,7 +456,8 @@ param_uint64_values_cmp (GParamSpec   *pspec,
  }
  
  static void
@@ -95,7 +95,7 @@ index 12a81245ac285475eda6cf4ad8acbd2e60efa968..66c97bde50059178192701dae210a921
  {
    GParamSpecUnichar *uspec = G_PARAM_SPEC_UNICHAR (pspec);
    
-@@ -506,7 +515,8 @@ param_unichar_values_cmp (GParamSpec   *pspec,
+@@ -497,7 +506,8 @@ param_unichar_values_cmp (GParamSpec   *pspec,
  }
  
  static void
@@ -105,7 +105,7 @@ index 12a81245ac285475eda6cf4ad8acbd2e60efa968..66c97bde50059178192701dae210a921
  {
    GParamSpecEnum *espec = G_PARAM_SPEC_ENUM (pspec);
    
-@@ -561,7 +571,8 @@ param_enum_validate (GParamSpec *pspec,
+@@ -552,7 +562,8 @@ param_enum_validate (GParamSpec *pspec,
  }
  
  static void
@@ -115,7 +115,7 @@ index 12a81245ac285475eda6cf4ad8acbd2e60efa968..66c97bde50059178192701dae210a921
  {
    GParamSpecFlags *fspec = G_PARAM_SPEC_FLAGS (pspec);
    
-@@ -616,7 +627,8 @@ param_flags_validate (GParamSpec *pspec,
+@@ -607,7 +618,8 @@ param_flags_validate (GParamSpec *pspec,
  }
  
  static void
@@ -125,7 +125,7 @@ index 12a81245ac285475eda6cf4ad8acbd2e60efa968..66c97bde50059178192701dae210a921
  {
    GParamSpecFloat *fspec = G_PARAM_SPEC_FLOAT (pspec);
    
-@@ -669,7 +681,8 @@ param_float_values_cmp (GParamSpec   *pspec,
+@@ -660,7 +672,8 @@ param_float_values_cmp (GParamSpec   *pspec,
  }
  
  static void
@@ -135,7 +135,7 @@ index 12a81245ac285475eda6cf4ad8acbd2e60efa968..66c97bde50059178192701dae210a921
  {
    GParamSpecDouble *dspec = G_PARAM_SPEC_DOUBLE (pspec);
    
-@@ -722,7 +735,8 @@ param_double_values_cmp (GParamSpec   *pspec,
+@@ -713,7 +726,8 @@ param_double_values_cmp (GParamSpec   *pspec,
  }
  
  static void
@@ -145,7 +145,7 @@ index 12a81245ac285475eda6cf4ad8acbd2e60efa968..66c97bde50059178192701dae210a921
  {
    GParamSpecString *sspec = G_PARAM_SPEC_STRING (pspec);
    
-@@ -853,7 +867,8 @@ param_string_values_cmp (GParamSpec   *pspec,
+@@ -844,7 +858,8 @@ param_string_values_cmp (GParamSpec   *pspec,
  }
  
  static void
@@ -155,7 +155,7 @@ index 12a81245ac285475eda6cf4ad8acbd2e60efa968..66c97bde50059178192701dae210a921
  {
    /* GParamSpecParam *spec = G_PARAM_SPEC_PARAM (pspec); */
  }
-@@ -896,7 +911,8 @@ param_param_validate (GParamSpec *pspec,
+@@ -887,7 +902,8 @@ param_param_validate (GParamSpec *pspec,
  }
  
  static void
@@ -165,7 +165,7 @@ index 12a81245ac285475eda6cf4ad8acbd2e60efa968..66c97bde50059178192701dae210a921
  {
    /* GParamSpecBoxed *bspec = G_PARAM_SPEC_BOXED (pspec); */
  }
-@@ -922,7 +938,8 @@ param_boxed_values_cmp (GParamSpec    *pspec,
+@@ -913,7 +929,8 @@ param_boxed_values_cmp (GParamSpec    *pspec,
  }
  
  static void
@@ -175,7 +175,7 @@ index 12a81245ac285475eda6cf4ad8acbd2e60efa968..66c97bde50059178192701dae210a921
  {
    /* GParamSpecPointer *spec = G_PARAM_SPEC_POINTER (pspec); */
  }
-@@ -948,7 +965,8 @@ param_pointer_values_cmp (GParamSpec   *pspec,
+@@ -939,7 +956,8 @@ param_pointer_values_cmp (GParamSpec   *pspec,
  }
  
  static void
@@ -185,7 +185,7 @@ index 12a81245ac285475eda6cf4ad8acbd2e60efa968..66c97bde50059178192701dae210a921
  {
    GParamSpecValueArray *aspec = G_PARAM_SPEC_VALUE_ARRAY (pspec);
  
-@@ -1099,7 +1117,8 @@ param_value_array_values_cmp (GParamSpec   *pspec,
+@@ -1090,7 +1108,8 @@ param_value_array_values_cmp (GParamSpec   *pspec,
  }
  
  static void
@@ -195,7 +195,7 @@ index 12a81245ac285475eda6cf4ad8acbd2e60efa968..66c97bde50059178192701dae210a921
  {
    /* GParamSpecObject *ospec = G_PARAM_SPEC_OBJECT (pspec); */
  }
-@@ -1154,7 +1173,8 @@ param_object_values_cmp (GParamSpec   *pspec,
+@@ -1145,7 +1164,8 @@ param_object_values_cmp (GParamSpec   *pspec,
  }
  
  static void
@@ -205,7 +205,7 @@ index 12a81245ac285475eda6cf4ad8acbd2e60efa968..66c97bde50059178192701dae210a921
  {
    /* GParamSpecOverride *ospec = G_PARAM_SPEC_OVERRIDE (pspec); */
  }
-@@ -1212,7 +1232,8 @@ param_override_values_cmp (GParamSpec   *pspec,
+@@ -1203,7 +1223,8 @@ param_override_values_cmp (GParamSpec   *pspec,
  }
  
  static void
@@ -215,7 +215,7 @@ index 12a81245ac285475eda6cf4ad8acbd2e60efa968..66c97bde50059178192701dae210a921
  {
  }
  
-@@ -1267,7 +1288,8 @@ param_gtype_values_cmp (GParamSpec   *pspec,
+@@ -1258,7 +1279,8 @@ param_gtype_values_cmp (GParamSpec   *pspec,
  }
  
  static void

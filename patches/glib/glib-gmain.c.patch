@@ -2,11 +2,11 @@ Why: Add support for WebAssembly
 Source: Ported by Kleis Auke Wolthuizen (wasm-vips): https://github.com/GNOME/glib/compare/2.80.3...kleisauke:wasm-vips-2.80.3 (without "Remove GRegex pre-emptively": Wireshark needs GRegex)
 
 diff --git a/glib/gmain.c b/glib/gmain.c
-index 6d56ab3e8df1d1288562caab539cedd8a75a1088..2b9e47cb13dbd22788a47bcf30d83d278db7fe1e 100644
+index 94dcb7c559889494ec83f92841ff2e0027b0c673..7c5682a188591fdd0ee6ce70267b97ed31aa7afe 100644
 --- a/glib/gmain.c
 +++ b/glib/gmain.c
-@@ -48,7 +48,7 @@
- #define G_MAIN_POLL_DEBUG
+@@ -58,7 +58,7 @@
+ #include <poll.h>
  #endif
  
 -#ifdef G_OS_UNIX
@@ -14,7 +14,7 @@ index 6d56ab3e8df1d1288562caab539cedd8a75a1088..2b9e47cb13dbd22788a47bcf30d83d27
  #include "glib-unix.h"
  #include <pthread.h>
  #ifdef HAVE_EVENTFD
-@@ -250,9 +250,9 @@ struct _GChildWatchSource
+@@ -259,9 +259,9 @@ struct _GChildWatchSource
    /* @poll is always used on Windows.
     * On Unix, poll.fd will be negative if PIDFD is unavailable. */
    GPollFD     poll;
@@ -26,7 +26,7 @@ index 6d56ab3e8df1d1288562caab539cedd8a75a1088..2b9e47cb13dbd22788a47bcf30d83d27
  };
  
  struct _GUnixSignalWatchSource
-@@ -359,11 +359,11 @@ static gboolean g_child_watch_dispatch (GSource     *source,
+@@ -370,11 +370,11 @@ static gboolean g_child_watch_dispatch (GSource     *source,
  					gpointer     user_data);
  static void     g_child_watch_finalize (GSource     *source);
  
@@ -40,7 +40,7 @@ index 6d56ab3e8df1d1288562caab539cedd8a75a1088..2b9e47cb13dbd22788a47bcf30d83d27
  static void g_unix_signal_handler (int signum);
  static gboolean g_unix_signal_watch_prepare  (GSource     *source,
  					      gint        *timeout);
-@@ -384,7 +384,7 @@ static void block_source (GSource *source);
+@@ -405,7 +405,7 @@ static GRWLock source_destroy_lock;
  
  static GMainContext *glib_worker_context;
  
@@ -49,16 +49,16 @@ index 6d56ab3e8df1d1288562caab539cedd8a75a1088..2b9e47cb13dbd22788a47bcf30d83d27
  
  
  /* UNIX signals work by marking one of these variables then waking the
-@@ -425,7 +425,7 @@ GSourceFuncs g_unix_signal_funcs =
+@@ -446,7 +446,7 @@ GSourceFuncs g_unix_signal_funcs =
    g_unix_signal_watch_finalize,
    NULL, NULL
  };
 -#endif /* !G_OS_WIN32 */
 +#endif /* !G_OS_WIN32 && !G_PLATFORM_WASM */
- G_LOCK_DEFINE_STATIC (main_context_list);
- static GSList *main_context_list = NULL;
  
-@@ -2595,7 +2595,7 @@ g_clear_handle_id (guint            *tag_ptr,
+ GSourceFuncs g_timeout_funcs =
+ {
+@@ -2808,7 +2808,7 @@ g_clear_handle_id (guint            *tag_ptr,
      }
  }
  
@@ -66,8 +66,8 @@ index 6d56ab3e8df1d1288562caab539cedd8a75a1088..2b9e47cb13dbd22788a47bcf30d83d27
 +#if defined(G_OS_UNIX) && !defined(G_PLATFORM_WASM)
  /**
   * g_source_add_unix_fd:
-  * @source: a #GSource
-@@ -2777,7 +2777,7 @@ g_source_query_unix_fd (GSource  *source,
+  * @source: a source
+@@ -2993,7 +2993,7 @@ g_source_query_unix_fd (GSource  *source,
  
    return poll_fd->revents;
  }
@@ -76,7 +76,7 @@ index 6d56ab3e8df1d1288562caab539cedd8a75a1088..2b9e47cb13dbd22788a47bcf30d83d27
  
  /**
   * g_get_current_time:
-@@ -5372,9 +5372,9 @@ static gboolean
+@@ -5708,9 +5708,9 @@ static gboolean
  g_child_watch_prepare (GSource *source,
  		       gint    *timeout)
  {
@@ -88,7 +88,7 @@ index 6d56ab3e8df1d1288562caab539cedd8a75a1088..2b9e47cb13dbd22788a47bcf30d83d27
    {
      GChildWatchSource *child_watch_source;
  
-@@ -5385,7 +5385,7 @@ g_child_watch_prepare (GSource *source,
+@@ -5721,7 +5721,7 @@ g_child_watch_prepare (GSource *source,
  
      return g_atomic_int_get (&child_watch_source->child_maybe_exited);
    }
@@ -97,7 +97,7 @@ index 6d56ab3e8df1d1288562caab539cedd8a75a1088..2b9e47cb13dbd22788a47bcf30d83d27
  }
  
  static gboolean
-@@ -5396,9 +5396,9 @@ g_child_watch_check (GSource *source)
+@@ -5732,9 +5732,9 @@ g_child_watch_check (GSource *source)
  
    child_watch_source = (GChildWatchSource *) source;
  
@@ -109,7 +109,7 @@ index 6d56ab3e8df1d1288562caab539cedd8a75a1088..2b9e47cb13dbd22788a47bcf30d83d27
  #ifdef HAVE_PIDFD
    if (child_watch_source->poll.fd >= 0)
      {
-@@ -5407,7 +5407,7 @@ g_child_watch_check (GSource *source)
+@@ -5743,7 +5743,7 @@ g_child_watch_check (GSource *source)
      }
  #endif /* HAVE_PIDFD */
    child_exited = g_atomic_int_get (&child_watch_source->child_maybe_exited);
@@ -118,7 +118,7 @@ index 6d56ab3e8df1d1288562caab539cedd8a75a1088..2b9e47cb13dbd22788a47bcf30d83d27
  
    return child_exited;
  }
-@@ -5415,7 +5415,7 @@ g_child_watch_check (GSource *source)
+@@ -5751,7 +5751,7 @@ g_child_watch_check (GSource *source)
  static void
  g_child_watch_finalize (GSource *source)
  {
@@ -127,7 +127,7 @@ index 6d56ab3e8df1d1288562caab539cedd8a75a1088..2b9e47cb13dbd22788a47bcf30d83d27
    GChildWatchSource *child_watch_source = (GChildWatchSource *) source;
  
    if (child_watch_source->poll.fd >= 0)
-@@ -5428,10 +5428,10 @@ g_child_watch_finalize (GSource *source)
+@@ -5764,10 +5764,10 @@ g_child_watch_finalize (GSource *source)
    unix_child_watches = g_slist_remove (unix_child_watches, source);
    unref_unix_signal_handler_unlocked (SIGCHLD);
    G_UNLOCK (unix_signal_lock);
@@ -140,7 +140,7 @@ index 6d56ab3e8df1d1288562caab539cedd8a75a1088..2b9e47cb13dbd22788a47bcf30d83d27
  
  static void
  wake_source (GSource *source)
-@@ -5761,7 +5761,9 @@ g_child_watch_dispatch (GSource    *source,
+@@ -6101,7 +6101,9 @@ g_child_watch_dispatch (GSource    *source,
      else
        wait_status = child_status;
    }
@@ -151,7 +151,7 @@ index 6d56ab3e8df1d1288562caab539cedd8a75a1088..2b9e47cb13dbd22788a47bcf30d83d27
    {
      gboolean child_exited = FALSE;
  
-@@ -5845,7 +5847,7 @@ g_child_watch_dispatch (GSource    *source,
+@@ -6185,7 +6187,7 @@ g_child_watch_dispatch (GSource    *source,
            }
        }
    }
@@ -160,7 +160,7 @@ index 6d56ab3e8df1d1288562caab539cedd8a75a1088..2b9e47cb13dbd22788a47bcf30d83d27
  
    if (!callback)
      {
-@@ -5860,7 +5862,7 @@ g_child_watch_dispatch (GSource    *source,
+@@ -6200,7 +6202,7 @@ g_child_watch_dispatch (GSource    *source,
    return FALSE;
  }
  
@@ -169,7 +169,7 @@ index 6d56ab3e8df1d1288562caab539cedd8a75a1088..2b9e47cb13dbd22788a47bcf30d83d27
  
  static void
  g_unix_signal_handler (int signum)
-@@ -5881,7 +5883,7 @@ g_unix_signal_handler (int signum)
+@@ -6221,7 +6223,7 @@ g_unix_signal_handler (int signum)
    errno = saved_errno;
  }
  
@@ -178,7 +178,7 @@ index 6d56ab3e8df1d1288562caab539cedd8a75a1088..2b9e47cb13dbd22788a47bcf30d83d27
  
  /**
   * g_child_watch_source_new:
-@@ -5954,12 +5956,12 @@ g_child_watch_source_new (GPid pid)
+@@ -6294,12 +6296,12 @@ g_child_watch_source_new (GPid pid)
  
    child_watch_source->pid = pid;
  
@@ -193,7 +193,7 @@ index 6d56ab3e8df1d1288562caab539cedd8a75a1088..2b9e47cb13dbd22788a47bcf30d83d27
  
  #ifdef HAVE_PIDFD
    /* Use a pidfd, if possible, to avoid having to install a global SIGCHLD
-@@ -5994,7 +5996,7 @@ g_child_watch_source_new (GPid pid)
+@@ -6334,7 +6336,7 @@ g_child_watch_source_new (GPid pid)
    ref_unix_signal_handler_unlocked (SIGCHLD);
    unix_child_watches = g_slist_prepend (unix_child_watches, child_watch_source);
    G_UNLOCK (unix_signal_lock);
@@ -202,7 +202,7 @@ index 6d56ab3e8df1d1288562caab539cedd8a75a1088..2b9e47cb13dbd22788a47bcf30d83d27
  
    return source;
  }
-@@ -6441,7 +6443,7 @@ glib_worker_main (gpointer data)
+@@ -6789,7 +6791,7 @@ glib_worker_main (gpointer data)
      {
        g_main_context_iteration (glib_worker_context, TRUE);
  
@@ -211,7 +211,7 @@ index 6d56ab3e8df1d1288562caab539cedd8a75a1088..2b9e47cb13dbd22788a47bcf30d83d27
        if (g_atomic_int_get (&any_unix_signal_pending))
          dispatch_unix_signals ();
  #endif
-@@ -6458,7 +6460,7 @@ g_get_worker_context (void)
+@@ -6806,7 +6808,7 @@ g_get_worker_context (void)
    if (g_once_init_enter (&initialised))
      {
        /* mask all signals in the worker thread */
@@ -220,7 +220,7 @@ index 6d56ab3e8df1d1288562caab539cedd8a75a1088..2b9e47cb13dbd22788a47bcf30d83d27
        sigset_t prev_mask;
        sigset_t all;
  
-@@ -6467,7 +6469,7 @@ g_get_worker_context (void)
+@@ -6815,7 +6817,7 @@ g_get_worker_context (void)
  #endif
        glib_worker_context = g_main_context_new ();
        g_thread_new ("gmain", glib_worker_main, NULL);

@@ -2,10 +2,10 @@ Why: Fix function pointer cast issues
 Source: Ported by Kleis Auke Wolthuizen (wasm-vips): https://github.com/GNOME/glib/compare/2.80.3...kleisauke:wasm-vips-2.80.3 (without "Remove GRegex pre-emptively": Wireshark needs GRegex)
 
 diff --git a/gio/gwin32appinfo.c b/gio/gwin32appinfo.c
-index f177878466a866ab2fd42f0277879338f7811eb0..c30e1942d4215094175765c4cf533964ad0f4178 100644
+index a14a9e32aff5f59399bd5cb0894f3774648e16c0..0e990bdde3657e87fe2876940aba98055d36c6fe 100644
 --- a/gio/gwin32appinfo.c
 +++ b/gio/gwin32appinfo.c
-@@ -4059,7 +4059,8 @@ gio_win32_appinfo_init (gboolean do_wait)
+@@ -4060,7 +4060,8 @@ gio_win32_appinfo_init (gboolean do_wait)
  }
  
  
@@ -15,7 +15,7 @@ index f177878466a866ab2fd42f0277879338f7811eb0..c30e1942d4215094175765c4cf533964
  
  struct _GWin32AppInfo
  {
-@@ -5724,7 +5725,8 @@ g_app_info_create_from_commandline (const char           *commandline,
+@@ -5811,7 +5812,8 @@ g_app_info_create_from_commandline_impl (const char           *commandline,
  /* GAppInfo interface init */
  
  static void

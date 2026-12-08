@@ -33,36 +33,25 @@ wg_get_frame(capture_file *cfile, guint32 framenum) {
   return frame_data_sequence_find(cfile->provider.frames, framenum);
 }
 
-static const nstime_t *
-wg_get_frame_ts(struct packet_provider_data *prov, guint32 frame_num) {
-  if (prov->ref && prov->ref->num == frame_num)
-    return &prov->ref->abs_ts;
-
-  if (prov->prev_dis && prov->prev_dis->num == frame_num)
-    return &prov->prev_dis->abs_ts;
-
-  if (prov->prev_cap && prov->prev_cap->num == frame_num)
-    return &prov->prev_cap->abs_ts;
-
-  if (prov->frames) {
-    frame_data *fd = frame_data_sequence_find(prov->frames, frame_num);
-
-    return (fd) ? &fd->abs_ts : NULL;
-  }
-
-  return NULL;
-}
-
 static epan_t *
 wg_epan_new(capture_file *cf) {
   static const struct packet_provider_funcs funcs = {
-      wg_get_frame_ts,
+      cap_file_provider_get_frame_ts,
+      cap_file_provider_get_start_ts,
+      cap_file_provider_get_end_ts,
       cap_file_provider_get_interface_name,
       cap_file_provider_get_interface_description,
       cap_file_provider_get_modified_block,
       cap_file_provider_get_process_id,
       cap_file_provider_get_process_name,
-      cap_file_provider_get_process_uuid};
+      cap_file_provider_get_process_uuid,
+      cap_file_provider_get_process_path,
+      cap_file_provider_get_process_cmdline,
+      cap_file_provider_get_process_parent_id,
+      cap_file_provider_get_process_user_id,
+      cap_file_provider_get_process_user_name,
+      cap_file_provider_get_process_start_time,
+      cap_file_provider_find_process_info};
 
   return epan_new(&cf->provider, &funcs);
 }
@@ -72,7 +61,7 @@ cf_open(capture_file *cf, const char *fname, unsigned int type, gboolean is_temp
   wtap *wth;
   gchar *err_info;
 
-  wth = wtap_open_offline(fname, type, err, &err_info, TRUE);
+  wth = wtap_open_offline(fname, type, err, &err_info, TRUE, WG_ENV_PREFIX);
   if (wth == NULL)
     goto fail;
 

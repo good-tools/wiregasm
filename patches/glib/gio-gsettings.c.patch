@@ -2,10 +2,10 @@ Why: Fix function pointer cast issues
 Source: Ported by Kleis Auke Wolthuizen (wasm-vips): https://github.com/GNOME/glib/compare/2.80.3...kleisauke:wasm-vips-2.80.3 (without "Remove GRegex pre-emptively": Wireshark needs GRegex)
 
 diff --git a/gio/gsettings.c b/gio/gsettings.c
-index a14ba809481f0dcf63704a197da7e8418f7c8cb1..9f4ae47fb5e2c518a1a9a47cd8d0208f3f83b100 100644
+index cc0d84c5f5fdfad99a3b93d15fcb79299d2b9bb9..842e505f9b7d7aca1ede18316592582277c23ea7 100644
 --- a/gio/gsettings.c
 +++ b/gio/gsettings.c
-@@ -3142,7 +3142,8 @@ typedef struct
+@@ -3396,7 +3396,8 @@ typedef struct
  typedef GObjectClass GSettingsActionClass;
  
  static GType g_settings_action_get_type (void);
@@ -15,7 +15,7 @@ index a14ba809481f0dcf63704a197da7e8418f7c8cb1..9f4ae47fb5e2c518a1a9a47cd8d0208f
  G_DEFINE_TYPE_WITH_CODE (GSettingsAction, g_settings_action, G_TYPE_OBJECT,
                           G_IMPLEMENT_INTERFACE (G_TYPE_ACTION, g_settings_action_iface_init))
  
-@@ -3299,7 +3300,8 @@ g_settings_action_init (GSettingsAction *gsa)
+@@ -3553,7 +3554,8 @@ g_settings_action_init (GSettingsAction *gsa)
  }
  
  static void

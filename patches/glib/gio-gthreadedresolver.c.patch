@@ -2,10 +2,10 @@ Why: Add support for WebAssembly
 Source: Ported by Kleis Auke Wolthuizen (wasm-vips): https://github.com/GNOME/glib/compare/2.80.3...kleisauke:wasm-vips-2.80.3 (without "Remove GRegex pre-emptively": Wireshark needs GRegex)
 
 diff --git a/gio/gthreadedresolver.c b/gio/gthreadedresolver.c
-index b8588e77e15127854339df38488c69da45a3b784..cef6c03e409b46a610289ddeb2e3b6472c0bc88c 100644
+index 1ee543c96bf2b6fe8f55706490a5ecbe7355a2fa..a8e7fe01ffbd721b91005fafa5d3f9713983e308 100644
 --- a/gio/gthreadedresolver.c
 +++ b/gio/gthreadedresolver.c
-@@ -1275,7 +1275,7 @@ do_lookup_records (const gchar          *rrname,
+@@ -1393,7 +1393,7 @@ do_lookup_records (const gchar          *rrname,
  {
    GList *records;
  
@@ -14,7 +14,7 @@ index b8588e77e15127854339df38488c69da45a3b784..cef6c03e409b46a610289ddeb2e3b647
    gint len = 512;
    gint herr;
    GByteArray *answer;
-@@ -1340,7 +1340,8 @@ do_lookup_records (const gchar          *rrname,
+@@ -1458,7 +1458,8 @@ do_lookup_records (const gchar          *rrname,
  
  #endif  /* HAVE_RES_NQUERY */
  
@@ -24,7 +24,7 @@ index b8588e77e15127854339df38488c69da45a3b784..cef6c03e409b46a610289ddeb2e3b647
  
    DNS_STATUS status;
    DNS_RECORDA *results = NULL;
-@@ -1359,9 +1360,12 @@ do_lookup_records (const gchar          *rrname,
+@@ -1477,9 +1478,12 @@ do_lookup_records (const gchar          *rrname,
    if (results != NULL)
      DnsRecordListFree (results, DnsFreeRecordList);
  
