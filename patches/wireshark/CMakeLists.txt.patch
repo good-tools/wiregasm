@@ -1,7 +1,7 @@
 Why: expose the ui/ helpers wiregasm uses (summary, io_graph_item) as a wireshark_common library and install their headers.
 
 diff --git a/CMakeLists.txt b/CMakeLists.txt
-index 3f1561d19e643f67bd431677692e72a19e347270..195f678d2c7967d4e568727586f92b93445e1f3d 100644
+index aff609e0af2b21b2a8e0ad2af2fbcdc2654b82ed..d2541b0ef250c106ef29466facfab37095d7d27f 100644
 --- a/CMakeLists.txt
 +++ b/CMakeLists.txt
 @@ -583,7 +583,6 @@ set(STRATOSHARK_RC_VERSION ${STRATOSHARK_MAJOR_VERSION},${STRATOSHARK_MINOR_VERS

@@ -44,7 +44,7 @@ describe("Wiregasm Library", () => {
   });
 
   test("version string returned correctly", async () => {
-    expect(lib.wiresharkVersion()).toEqual("5.0.0");
+    expect(lib.wiresharkVersion()).toEqual("5.0.1");
   });
 
   test("columns vector returned correctly", async () => {
