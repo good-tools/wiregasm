@@ -43,7 +43,7 @@ jobs:
             echo "::notice::Skipping: run is for $HEAD_SHA, master is at $tip"
           fi
 
-      - uses: googleapis/release-please-action@668c1de704f17c706ec89857d41bc761a4835d9a # v5.0.2
+      - uses: googleapis/release-please-action@551209b7dd10cb61b2fbcdce28aa097d1e689759 # v5.0.3
         id: release
         if: steps.tip.outputs.latest == 'true'
         with:
