@@ -1,6 +1,6 @@
-wireshark_VERSION := 5.0.0
+wireshark_VERSION := 5.0.1
 wireshark_URL     := https://www.wireshark.org/download/src/all-versions/wireshark-$(wireshark_VERSION).tar.xz
-wireshark_SHA512  := 1ce06666fe41217375247eb8b281f8e5182731522a4b42f8117af53d22a7accd632a9a0dc592ce72922f94cc26c7ccf9934ea30cddd57080b30c6c578155f864
+wireshark_SHA512  := d167c74240515ae836516d4bf1aa6d8bc90ab7c451f2ab0097c25ea91372a5fe238d1196a5997f874ba1965368b4f6d583c506eccf33f0cd1cfd596ca660c60d
 wireshark_BUILD   := cmake
 wireshark_DEPS    := c-ares gcrypt glib libxml2 nghttp2
 # only libwireshark (epan) is needed: no tools, no C plugins (not loadable in
