@@ -1,7 +1,7 @@
 Why: Force /wireshark as the data directory (preloaded into the Emscripten FS); needed for preferences, profiles and color filters.
 
 diff --git a/wsutil/filesystem.c b/wsutil/filesystem.c
-index 67b157dd271cfa71c9e901263dfdd80e8aac4b8b..ba9f50f423a9c014d4ec48826189c13d62b64573 100644
+index 83372bb1f01b26cf6a2cc1fe9fd6e661892856d6..6f2bef11b8ca4df99dd3d50d6443e556e6d7a13d 100644
 --- a/wsutil/filesystem.c
 +++ b/wsutil/filesystem.c
 @@ -1008,8 +1008,10 @@ get_current_working_dir(void)
